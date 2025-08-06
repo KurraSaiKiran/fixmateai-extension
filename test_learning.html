@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeMate.AI - Learning Test Page</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+        .concept {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .test-section {
+            margin: 32px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>CodeMate.AI - Learning Assistant Test Page</h1>
+    
+    <div class="instructions">
+        <h3>How to Test:</h3>
+        <ol>
+            <li>Make sure the CodeMate.AI extension is installed and configured with your API key</li>
+            <li>Select any code block below and press <strong>Ctrl+Shift+F</strong> to analyze it</li>
+            <li>Select code and press <strong>Ctrl+Shift+E</strong> to get explanations</li>
+            <li>Hover over highlighted programming concepts for quick explanations</li>
+            <li>Click on highlighted concepts for detailed explanations</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>JavaScript Code Examples</h2>
+        
+        <h3>Basic Function</h3>
+        <div class="code-block">
+function calculateSum(a, b) {
+    return a + b;
+}
+
+let result = calculateSum(5, 3);
+console.log(result); // Output: 8
+        </div>
+
+        <h3>Array Methods</h3>
+        <div class="code-block">
+const numbers = [1, 2, 3, 4, 5];
+
+// Using map to double each number
+const doubled = numbers.map(num => num * 2);
+
+// Using filter to get even numbers
+const evens = numbers.filter(num => num % 2 === 0);
+
+// Using reduce to sum all numbers
+const sum = numbers.reduce((acc, num) => acc + num, 0);
+        </div>
+
+        <h3>Async/Await Example</h3>
+        <div class="code-block">
+async function fetchUserData(userId) {
+    try {
+        const response = await fetch(`/api/users/${userId}`);
+        const userData = await response.json();
+        return userData;
+    } catch (error) {
+        console.error('Error fetching user data:', error);
+        throw error;
+    }
+}
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Python Code Examples</h2>
+        
+        <h3>List Comprehension</h3>
+        <div class="code-block">
+# Traditional way
+squares = []
+for i in range(10):
+    squares.append(i ** 2)
+
+# List comprehension
+squares = [i ** 2 for i in range(10)]
+
+# With condition
+even_squares = [i ** 2 for i in range(10) if i % 2 == 0]
+        </div>
+
+        <h3>Class Definition</h3>
+        <div class="code-block">
+class Student:
+    def __init__(self, name, age, grade):
+        self.name = name
+        self.age = age
+        self.grade = grade
+    
+    def get_info(self):
+        return f"{self.name} is {self.age} years old with grade {self.grade}"
+    
+    def is_passing(self):
+        return self.grade >= 60
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Programming Concepts</h2>
+        
+        <p>This paragraph contains several programming concepts like <span class="concept">variables</span>, 
+        <span class="concept">functions</span>, <span class="concept">loops</span>, and <span class="concept">data structures</span> 
+        that you can hover over or click on to learn more about.</p>
+        
+        <p>When working with <span class="concept">algorithms</span>, it's important to understand 
+        <span class="concept">time complexity</span> and <span class="concept">space complexity</span>. 
+        Common <span class="concept">data structures</span> include <span class="concept">arrays</span>, 
+        <span class="concept">linked lists</span>, <span class="concept">stacks</span>, and <span class="concept">queues</span>.</p>
+    </div>
+
+    <div class="test-section">
+        <h2>Web Development</h2>
+        
+        <h3>HTML Structure</h3>
+        <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My Website&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Welcome&lt;/h1&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+        &lt;p&gt;This is the main content.&lt;/p&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+        </div>
+
+        <h3>CSS Styling</h3>
+        <div class="code-block">
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.button {
+    background: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button:hover {
+    background: #0056b3;
+}
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Common Programming Patterns</h2>
+        
+        <h3>Singleton Pattern (JavaScript)</h3>
+        <div class="code-block">
+class Database {
+    constructor() {
+        if (Database.instance) {
+            return Database.instance;
+        }
+        this.data = [];
+        Database.instance = this;
+    }
+    
+    addItem(item) {
+        this.data.push(item);
+    }
+    
+    getItems() {
+        return this.data;
+    }
+}
+
+const db1 = new Database();
+const db2 = new Database();
+console.log(db1 === db2); // true
+        </div>
+
+        <h3>Observer Pattern (Python)</h3>
+        <div class="code-block">
+class Subject:
+    def __init__(self):
+        self._observers = []
+        self._state = None
+    
+    def attach(self, observer):
+        self._observers.append(observer)
+    
+    def notify(self):
+        for observer in self._observers:
+            observer.update(self._state)
+    
+    @property
+    def state(self):
+        return self._state
+    
+    @state.setter
+    def state(self, value):
+        self._state = value
+        self.notify()
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive elements for testing
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('CodeMate.AI Test Page Loaded');
+            
+            // Add click handlers for concept explanations
+            document.querySelectorAll('.concept').forEach(concept => {
+                concept.addEventListener('click', function() {
+                    console.log('Concept clicked:', this.textContent);
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

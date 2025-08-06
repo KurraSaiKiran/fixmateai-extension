@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CodeMate.AI Icon Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .icon-container {
+            display: inline-block;
+            margin: 20px;
+            text-align: center;
+        }
+        canvas {
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            background: white;
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>CodeMate.AI - Round Icon Generator</h1>
+    
+    <div class="instructions">
+        <h3>How to create the icons:</h3>
+        <ol>
+            <li>Right-click on each round icon below</li>
+            <li>Select "Save image as..."</li>
+            <li>Save with the exact filename: <code>icon16.png</code>, <code>icon32.png</code>, <code>icon48.png</code>, <code>icon128.png</code></li>
+            <li>Place all files in the <code>icons/</code> directory</li>
+        </ol>
+    </div>
+    
+    <div style="text-align: center;">
+        <div class="icon-container">
+            <h3>16x16 Icon</h3>
+            <canvas id="icon16" width="16" height="16"></canvas>
+        </div>
+        
+        <div class="icon-container">
+            <h3>32x32 Icon</h3>
+            <canvas id="icon32" width="32" height="32"></canvas>
+        </div>
+        
+        <div class="icon-container">
+            <h3>48x48 Icon</h3>
+            <canvas id="icon48" width="48" height="48"></canvas>
+        </div>
+        
+        <div class="icon-container">
+            <h3>128x128 Icon</h3>
+            <canvas id="icon128" width="128" height="128"></canvas>
+        </div>
+    </div>
+
+    <script>
+        function drawRoundIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+            
+            // Create gradient background for the circle
+            const gradient = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(0.7, '#764ba2');
+            gradient.addColorStop(1, '#5a6fd8');
+            
+            // Draw main circle
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/2 - 1, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Add subtle inner glow
+            const innerGlow = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+            innerGlow.addColorStop(0, 'rgba(255, 255, 255, 0.3)');
+            innerGlow.addColorStop(0.5, 'rgba(255, 255, 255, 0.1)');
+            innerGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            
+            ctx.fillStyle = innerGlow;
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/2 - 2, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Draw book/learning symbol
+            const bookWidth = size * 0.45;
+            const bookHeight = size * 0.3;
+            const bookX = size * 0.275;
+            const bookY = size * 0.35;
+            
+            // Book shadow
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.fillRect(bookX + 1, bookY + 1, bookWidth, bookHeight);
+            
+            // Book
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+            ctx.fillRect(bookX, bookY, bookWidth, bookHeight);
+            
+            // Book spine
+            ctx.fillStyle = 'rgba(102, 126, 234, 0.3)';
+            ctx.fillRect(bookX, bookY, 2, bookHeight);
+            
+            // Code lines
+            ctx.fillStyle = '#667eea';
+            const lineY = bookY + size * 0.08;
+            const lineSpacing = size * 0.045;
+            
+            for (let i = 0; i < 3; i++) {
+                const lineWidth = bookWidth * (0.5 + Math.random() * 0.4);
+                ctx.fillRect(bookX + 4, lineY + i * lineSpacing, lineWidth, 1.5);
+            }
+            
+            // Code brackets
+            ctx.font = `${size * 0.08}px monospace`;
+            ctx.fillStyle = '#667eea';
+            ctx.fillText('{ }', bookX + bookWidth * 0.3, bookY + bookHeight - 2);
+            
+            // AI/learning symbol (small circle with dots)
+            const aiX = bookX + bookWidth + size * 0.08;
+            const aiY = bookY + size * 0.08;
+            const aiRadius = size * 0.06;
+            
+            // AI circle background
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.beginPath();
+            ctx.arc(aiX, aiY, aiRadius, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // AI inner circle
+            ctx.fillStyle = '#667eea';
+            ctx.beginPath();
+            ctx.arc(aiX, aiY, aiRadius * 0.6, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // AI center dot
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(aiX, aiY, aiRadius * 0.25, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Learning arrow
+            const arrowX = aiX;
+            const arrowY = aiY + aiRadius + size * 0.08;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.beginPath();
+            ctx.moveTo(arrowX - size * 0.03, arrowY);
+            ctx.lineTo(arrowX + size * 0.03, arrowY);
+            ctx.lineTo(arrowX, arrowY + size * 0.04);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Add subtle border
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/2 - 1, 0, 2 * Math.PI);
+            ctx.stroke();
+        }
+        
+        // Generate all round icons
+        drawRoundIcon('icon16', 16);
+        drawRoundIcon('icon32', 32);
+        drawRoundIcon('icon48', 48);
+        drawRoundIcon('icon128', 128);
+        
+        console.log('CodeMate.AI round icons generated successfully!');
+    </script>
+</body>
+</html> 

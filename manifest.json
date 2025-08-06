@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "CodeMate.AI - Learning Assistant",
+  "version": "2.0.0",
+  "description": "AI-powered learning assistant for beginner developers - get help with code explanations, debugging, and programming concepts",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js", "learning-features.js"],
+      "css": ["learning-styles.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "learning-styles.css"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CodeMate.AI - Learning Assistant",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+F"
+      },
+      "description": "Get AI code assistance"
+    },
+    "explain_code": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+E"
+      },
+      "description": "Explain selected code"
+    },
+    "get_help": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+H"
+      },
+      "description": "Get programming help"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+} 

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeMate.AI - Learning Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 420px;
+            min-height: 500px;
+            max-height: 500px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* Header Section */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 3px;
+            background: linear-gradient(45deg, #fff, #e3f2fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .subtitle {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .version-badge {
+            background: rgba(76, 175, 80, 0.3);
+            color: #4CAF50;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 15px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-bottom-color: #4CAF50;
+        }
+
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]::placeholder, textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        textarea {
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary {
+            background: rgba(76, 175, 80, 0.3);
+            color: white;
+            border-color: rgba(76, 175, 80, 0.5);
+        }
+
+        .btn-primary:hover {
+            background: rgba(76, 175, 80, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 152, 0, 0.3);
+            color: white;
+            border-color: rgba(255, 152, 0, 0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 152, 0, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-accent {
+            background: rgba(156, 39, 176, 0.3);
+            color: white;
+            border-color: rgba(156, 39, 176, 0.5);
+        }
+
+        .btn-accent:hover {
+            background: rgba(156, 39, 176, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Output Sections */
+        .output-section {
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            display: none;
+        }
+
+        .output-section h3 {
+            margin: 0 0 10px 0;
+            color: #4CAF50;
+            font-size: 16px;
+        }
+
+        .output-section textarea {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(76, 175, 80, 0.5);
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        /* Status Messages */
+        .status {
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .status.success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+        }
+
+        .status.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid rgba(244, 67, 54, 0.5);
+        }
+
+        .status.info {
+            background: rgba(33, 150, 243, 0.2);
+            border: 1px solid rgba(33, 150, 243, 0.5);
+        }
+
+        /* Learning Features Section */
+        .learning-features {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            font-size: 20px;
+            margin-right: 12px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-title {
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .feature-desc {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        /* Shortcuts Section */
+        .shortcuts-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .shortcut-item:last-child {
+            border-bottom: none;
+        }
+
+        .shortcut-label {
+            font-size: 13px;
+        }
+
+        .shortcut-key {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .footer a {
+            color: #90caf9;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 400px) {
+            body {
+                width: 380px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>CodeMate.AI</h1>
+        <div class="subtitle">Learning Assistant for Beginner Developers</div>
+        <div class="version-badge">v2.0.0</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" data-tab="main">Main</div>
+            <div class="tab" data-tab="features">Features</div>
+            <div class="tab" data-tab="shortcuts">Shortcuts</div>
+        </div>
+
+        <!-- Main Tab -->
+        <div class="tab-content active" id="main-tab">
+            <div class="api-key-section" style="background: rgba(255,255,255,0.05); border-radius: 8px; padding: 15px; margin-bottom: 20px;">
+                <h4 style="margin-bottom: 10px; color: rgba(255,255,255,0.9);">🔑 Setup Your API Key</h4>
+                <div class="form-group">
+                    <label for="apiKey">Gemini API Key:</label>
+                    <input type="password" id="apiKey" placeholder="Enter your Gemini API key" />
+                </div>
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <button class="btn btn-primary" id="saveBtn">Save API Key</button>
+                    <button class="btn btn-secondary" id="testBtn">Test Connection</button>
+                    <button class="btn btn-danger" id="clearBtn" style="background: rgba(244, 67, 54, 0.8);">Clear Key</button>
+                </div>
+                <div style="font-size: 12px; opacity: 0.8; line-height: 1.4;">
+                    <strong>How to get a FREE API key:</strong><br>
+                    1. Go to <a href="https://makersuite.google.com/app/apikey" target="_blank" style="color: #4CAF50;">Google AI Studio</a><br>
+                    2. Sign in with your Google account<br>
+                    3. Click "Create API Key"<br>
+                    4. Copy the key and paste it above<br>
+                    <em>Your API key is stored locally and never shared</em>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="codeInput">Paste Code to Analyze:</label>
+                <textarea id="codeInput" placeholder="Paste your code here to get explanations and improvements..." rows="4"></textarea>
+            </div>
+
+            <button class="btn btn-primary" id="fixPastedCodeBtn">Analyze Pasted Code</button>
+            <button class="btn btn-secondary" id="fixCodeBtn">Analyze Selected Code</button>
+
+            <div class="form-group">
+                <label for="questionInput">Ask Programming Question:</label>
+                <textarea id="questionInput" placeholder="Ask any programming question, request explanations, or get help..." rows="3"></textarea>
+            </div>
+
+            <button class="btn btn-accent" id="askQuestionBtn">Ask Question</button>
+
+            <div id="status" class="status"></div>
+
+            <div id="answerSection" class="output-section">
+                <h3>Answer:</h3>
+                <textarea id="answerOutput" readonly rows="8" placeholder="Answer will appear here..."></textarea>
+                <button class="btn btn-accent" id="copyAnswerBtn">Copy Answer</button>
+            </div>
+        </div>
+
+        <!-- Features Tab -->
+        <div class="tab-content" id="features-tab">
+            <div class="learning-features">
+                <h3 style="margin-bottom: 15px; color: rgba(255,255,255,0.9);">Learning Features</h3>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Code Analysis</div>
+                        <div class="feature-desc">Get detailed explanations of your code with suggestions for improvement</div>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">📚</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Concept Explanations</div>
+                        <div class="feature-desc">Learn programming concepts with clear, beginner-friendly explanations</div>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">💡</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Interactive Learning</div>
+                        <div class="feature-desc">Hover over code elements to get helpful tips and explanations</div>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Best Practices</div>
+                        <div class="feature-desc">Learn coding best practices and common patterns</div>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🔧</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Debugging Help</div>
+                        <div class="feature-desc">Get help identifying and fixing common programming errors</div>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">📖</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Documentation Links</div>
+                        <div class="feature-desc">Quick access to relevant documentation and learning resources</div>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Context-Aware Assistance</div>
+                        <div class="feature-desc">Platform-specific help for HackerRank, LeetCode, GitHub, and more</div>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🔧</div>
+                    <div class="feature-text">
+                        <div class="feature-title">One-Click Quick Fixes</div>
+                        <div class="feature-desc">Instant fixes for common code issues without AI dependency</div>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">📌</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Smart Pinning</div>
+                        <div class="feature-desc">Pin useful code snippets and add mental bookmarks</div>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Focus Mode</div>
+                        <div class="feature-desc">Hide distractions and focus on coding with productivity tools</div>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Hover Explanations</div>
+                        <div class="feature-desc">Offline tooltips explaining programming concepts instantly</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shortcuts Tab -->
+        <div class="tab-content" id="shortcuts-tab">
+            <div class="shortcuts-section">
+                <h3 style="margin-bottom: 15px; color: rgba(255,255,255,0.9);">Keyboard Shortcuts</h3>
+                
+                <div class="shortcut-item">
+                    <span class="shortcut-label">Analyze Selected Code</span>
+                    <span class="shortcut-key">Ctrl+Shift+F</span>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-label">Explain Selected Code</span>
+                    <span class="shortcut-key">Ctrl+Shift+E</span>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-label">Get Programming Help</span>
+                    <span class="shortcut-key">Ctrl+Shift+H</span>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-label">Ask Question (in popup)</span>
+                    <span class="shortcut-key">Ctrl+Enter</span>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-label">Quick Fixes</span>
+                    <span class="shortcut-key">Ctrl+Shift+Q</span>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-label">Pin Code Snippet</span>
+                    <span class="shortcut-key">Ctrl+Shift+P</span>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-label">Toggle Focus Mode</span>
+                    <span class="shortcut-key">Ctrl+Shift+M</span>
+                </div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.05); border-radius: 8px; padding: 15px;">
+                <h4 style="margin-bottom: 10px; color: rgba(255,255,255,0.9);">How to Use:</h4>
+                <ul style="font-size: 12px; line-height: 1.5; opacity: 0.8;">
+                    <li>Select code on any webpage and press Ctrl+Shift+F to analyze it</li>
+                    <li>Use Ctrl+Shift+E to get detailed explanations of selected code</li>
+                    <li>Press Ctrl+Shift+H for general programming help and resources</li>
+                    <li>Paste code in the popup for detailed analysis and improvements</li>
+                    <li>Ask questions about programming concepts and get educational answers</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div>CodeMate.AI - Your Learning Companion</div>
+        <div style="margin-top: 5px; font-size: 12px; opacity: 0.7;">Empowering beginner developers with AI-powered learning</div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html> 
